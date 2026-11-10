@@ -679,3 +679,42 @@ Remember this:
 The key interview sentence:
 
 > **"I trade O(n) extra space for O(1) average lookup, reducing the overall time from O(n²) to O(n)."**
+
+---
+
+# 16. C++ Implementation
+
+C++ provides `std::unordered_map`, so we can store each previously seen value and its index without implementing a hash table ourselves.
+
+```cpp
+#include <unordered_map>
+#include <vector>
+
+std::vector<int> twoSum(const std::vector<int>& nums, int target)
+{
+    std::unordered_map<int, int> indexByValue;
+
+    for (int i = 0; i < static_cast<int>(nums.size()); i++)
+    {
+        int complement = target - nums[i];
+
+        auto it = indexByValue.find(complement);
+
+        if (it != indexByValue.end())
+            return {it->second, i};
+
+        indexByValue[nums[i]] = i;
+    }
+
+    return {}; // No pair found
+}
+```
+
+The function checks for the complement before storing the current value, which prevents using the same element twice. It also handles duplicate values, such as `{3, 3}` with a target of `6`.
+
+The returned indices are zero-based. An empty vector indicates that no pair was found.
+
+```text
+Average time = O(n)
+Extra space  = O(n)
+```
